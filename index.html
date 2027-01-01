@@ -480,14 +480,28 @@
     .floor-dd-item:hover { background: rgba(255,255,255,0.08); color: #fff; }
     .floor-dd-item.active { background: rgba(255,255,255,0.12); color: #fff; }
 
-    /* Subtle "Click to continue" prompt inside Death Screen */
+    /* Subtle "Click to continue" pill inside Death Screen */
     .death-click-hint {
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: rgba(186, 230, 253, 0.62);
-      margin-top: 0.5rem;
-      animation: hintPulse 2s ease-in-out infinite;
+      color: rgba(224, 247, 255, 0.84);
+      margin-top: 0.65rem;
+      padding: 0.42rem 1rem;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      animation: hintPulse 2.2s ease-in-out infinite;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .death-click-hint.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(4px);
     }
     @keyframes hintPulse {
       0%, 100% { opacity: 0.35; }
@@ -1172,12 +1186,12 @@
       background-image:
         repeating-linear-gradient(
           0deg,
-          rgba(125, 211, 252, 0.045) 0px,
-          rgba(125, 211, 252, 0.045) 2px,
+          rgba(125, 211, 252, 0.032) 0px,
+          rgba(125, 211, 252, 0.032) 2px,
           transparent 2px,
-          transparent 6px
+          transparent 7px
         ),
-        radial-gradient(ellipse at 50% 42%, rgba(56, 189, 248, 0.28) 0%, rgba(12, 54, 108, 0.52) 42%, rgba(4, 10, 22, 0.98) 84%);
+        radial-gradient(circle at 50% 34%, rgba(125, 211, 252, 0.28) 0%, rgba(28, 108, 182, 0.38) 28%, rgba(8, 30, 66, 0.82) 58%, rgba(2, 7, 16, 0.99) 88%);
     }
 
     /* Animated horizontal VHS noise streak sweep */
@@ -1213,54 +1227,142 @@
     .death-content {
       position: relative;
       z-index: 2;
-      max-width: 600px;
+      width: min(92vw, 560px);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.9rem;
+      gap: 0.85rem;
     }
 
     .death-emblem {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 0.65rem;
+      justify-content: center;
+      margin-bottom: 0.35rem;
       transition: transform 0.9s ease, opacity 0.9s ease;
     }
 
+    .moon-stage {
+      position: relative;
+      width: clamp(132px, 32vw, 178px);
+      height: clamp(132px, 32vw, 178px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .moon-aura {
+      position: absolute;
+      inset: -26%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(186, 230, 253, 0.32) 0%, rgba(56, 189, 248, 0.16) 38%, transparent 70%);
+      opacity: 0.45;
+      transform: scale(0.82);
+      pointer-events: none;
+      transition: opacity 1s ease, transform 1s ease;
+      animation: moonAuraPulse 4.6s ease-in-out infinite;
+    }
+
+    .death-screen.guiding-tint .moon-aura {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+
+    .moon-ring {
+      position: absolute;
+      inset: -6%;
+      border-radius: 50%;
+      border: 1px solid rgba(186, 230, 253, 0.24);
+      box-shadow: 0 0 28px rgba(56, 189, 248, 0.18), inset 0 0 22px rgba(125, 211, 252, 0.1);
+      opacity: 0;
+      transform: scale(0.9);
+      pointer-events: none;
+      transition: opacity 1s ease 0.25s, transform 1s ease 0.25s;
+    }
+
+    .death-screen.guiding-tint .moon-ring {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    @keyframes moonAuraPulse {
+      0%, 100% { transform: scale(0.96); opacity: 0.72; }
+      50% { transform: scale(1.1); opacity: 1; }
+    }
+
     .death-moon {
-      width: 44px;
-      height: 44px;
-      filter: drop-shadow(0 0 14px rgba(186, 230, 253, 0.85)) drop-shadow(0 0 30px rgba(56, 189, 248, 0.45));
-      animation: moonFloat 4s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
+      width: clamp(114px, 27vw, 152px);
+      height: clamp(114px, 27vw, 152px);
+      filter: drop-shadow(0 0 18px rgba(224, 247, 255, 0.9)) drop-shadow(0 0 42px rgba(56, 189, 248, 0.58));
+      animation: moonFloat 4.2s ease-in-out infinite;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), filter 0.9s ease;
+    }
+
+    .death-screen.guiding-tint .death-moon {
+      filter: drop-shadow(0 0 26px rgba(240, 250, 255, 0.95)) drop-shadow(0 0 64px rgba(56, 189, 248, 0.72));
     }
 
     .death-skull {
-      width: 118px;
-      height: 118px;
-      filter: drop-shadow(0 0 22px rgba(200, 210, 220, 0.25));
-      transition: transform 0.8s ease, opacity 0.8s ease;
+      width: 68px;
+      height: 68px;
+      margin-top: -16px;
+      opacity: 0.78;
+      filter: drop-shadow(0 0 18px rgba(200, 210, 220, 0.24));
+      transition: transform 0.85s ease, opacity 0.85s ease, margin-top 0.85s ease;
     }
 
     .death-screen.guiding-tint .death-skull {
-      opacity: 0.26;
-      transform: scale(0.86);
-      filter: drop-shadow(0 0 26px rgba(125, 211, 252, 0.35));
+      opacity: 0.2;
+      transform: scale(0.76);
+      margin-top: -22px;
+      filter: drop-shadow(0 0 24px rgba(125, 211, 252, 0.32));
     }
 
     @keyframes moonFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-5px); }
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-9px) rotate(1.5deg); }
+    }
+
+    .moonlight-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.32rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #e0f7ff;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(186, 230, 253, 0.35);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.22);
+    }
+
+    .moonlight-card {
+      position: relative;
+      width: 100%;
+      padding: 1.35rem 1.4rem 1.15rem;
+      border-radius: 1.35rem;
+      background: linear-gradient(165deg, rgba(14, 48, 92, 0.46) 0%, rgba(5, 16, 36, 0.66) 100%);
+      border: 1px solid rgba(125, 211, 252, 0.26);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45), 0 0 38px rgba(56, 189, 248, 0.14), inset 0 1px 0 rgba(224, 247, 255, 0.2);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     .death-line-stage {
       position: relative;
       width: 100%;
-      min-height: 92px;
+      min-height: 112px;
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 0.25rem 0.4rem;
     }
 
     .death-line {
@@ -1268,52 +1370,140 @@
       inset-inline: 0;
       margin: 0 auto;
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(10px) scale(0.98);
       pointer-events: none;
-      transition: opacity 0.85s ease, transform 0.85s ease;
-      text-shadow: 0 0 22px rgba(125, 211, 252, 0.72), 0 0 42px rgba(56, 189, 248, 0.35);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      text-shadow: 0 0 20px rgba(125, 211, 252, 0.72), 0 0 40px rgba(56, 189, 248, 0.35);
     }
 
     .death-line.show {
       opacity: 1;
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
     }
 
     .death-line.hide {
       opacity: 0;
-      transform: translateY(-8px);
+      transform: translateY(-10px) scale(0.98);
+    }
+
+    .death-progress-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      margin-top: 0.7rem;
+    }
+
+    .death-dots {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .death-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(186, 230, 253, 0.25);
+      transition: width 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .death-dot.active {
+      width: 20px;
+      background: #7dd3fc;
+      box-shadow: 0 0 10px rgba(125, 211, 252, 0.85);
+    }
+
+    .death-step-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: rgba(186, 230, 253, 0.68);
+    }
+
+    .death-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.7rem;
+      margin-top: 0.85rem;
+    }
+
+    .btn-next-msg {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.66rem 1.25rem;
+      border-radius: 999px;
+      background: rgba(14, 48, 92, 0.42);
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      color: #bae6fd;
+      font-weight: 600;
+      font-size: 0.82rem;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: opacity 0.5s ease, transform 0.25s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-next-msg.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    .btn-next-msg:hover {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(186, 230, 253, 0.7);
     }
 
     .btn-revive {
-      margin-top: 1.15rem;
-      padding: 0.72rem 2rem;
+      padding: 0.74rem 2.15rem;
       border-radius: 999px;
-      background: rgba(56, 189, 248, 0.16);
-      border: 1.5px solid rgba(125, 211, 252, 0.75);
-      color: #e0f7ff;
-      font-weight: 700;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.34) 0%, rgba(14, 165, 233, 0.22) 100%);
+      border: 1.5px solid rgba(186, 230, 253, 0.86);
+      color: #f0faff;
+      font-weight: 800;
       font-size: 0.9rem;
       letter-spacing: 0.05em;
       cursor: pointer;
-      box-shadow: 0 0 24px rgba(56, 189, 248, 0.35), inset 0 0 12px rgba(125, 211, 252, 0.15);
+      box-shadow: 0 0 26px rgba(56, 189, 248, 0.42), inset 0 1px 12px rgba(224, 247, 255, 0.25);
       opacity: 0;
+      pointer-events: none;
       transform: translateY(10px);
-      transition: opacity 0.6s ease, transform 0.25s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+      transition: opacity 0.6s ease, transform 0.25s ease, background 0.2s ease, box-shadow 0.2s ease;
     }
 
     .btn-revive.show {
       opacity: 1;
+      pointer-events: auto;
       transform: translateY(0);
     }
 
     .btn-revive:hover {
-      background: rgba(56, 189, 248, 0.32);
-      box-shadow: 0 0 34px rgba(125, 211, 252, 0.65);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.5) 0%, rgba(56, 189, 248, 0.32) 100%);
+      box-shadow: 0 0 38px rgba(125, 211, 252, 0.72), inset 0 1px 14px rgba(240, 250, 255, 0.35);
       transform: translateY(-2px);
     }
 
+    .btn-revive:active, .btn-next-msg:active {
+      transform: scale(0.96);
+    }
+
+    /* Perf mode fallback for Moon Light screen */
+    body.perf-mode .moonlight-card { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; background: rgba(6, 22, 46, 0.92) !important; }
+    body.perf-mode .moon-aura, body.perf-mode .death-moon, body.perf-mode .death-streaks, body.perf-mode .death-click-hint { animation: none !important; }
+    body.perf-mode .death-moon { filter: none !important; }
+
+    @media (max-width: 480px) {
+      .moonlight-card { padding: 1.15rem 1rem 1rem; border-radius: 1.15rem; }
+      .death-line-stage { min-height: 104px; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
-      .dread-attack.active, .dread-attack.active .dread-face, .death-moon, .death-streaks { animation: none; }
+      .dread-attack.active, .dread-attack.active .dread-face, .death-moon, .moon-aura, .death-streaks, .death-click-hint { animation: none; }
     }
 
     /* Language pill */
@@ -2085,6 +2275,43 @@
     body.perf-mode #holiday-snow-canvas,
     body.perf-mode #holiday-garland { display: none !important; }
 
+
+    /* === Live Online Visitors Counter === */
+    #online-visitors-badge {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 46;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #d1fae5;
+      background: rgba(6, 36, 26, 0.86);
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.25);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+    .online-dot-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #34d399;
+      box-shadow: 0 0 8px #34d399;
+      animation: onlinePulse 1.8s ease-in-out infinite;
+    }
+    @keyframes onlinePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    body.perf-mode .online-dot-pulse { animation: none !important; box-shadow: none !important; }
+
   </style>
 </head>
 <body class="flex flex-col min-h-screen holiday-2027">
@@ -2113,6 +2340,12 @@
       </g>
     </svg>
   </div>
+    <div id="online-visitors-badge" dir="ltr" aria-live="polite" title="Live visitors online now">
+    <span class="online-dot-pulse" aria-hidden="true"></span>
+    <span id="online-visitors-count">1</span>
+    <span id="online-visitors-label">online</span>
+  </div>
+
   <div id="holiday-pill" aria-label="Happy New Year 2027">
     <span>❄️</span><span id="holiday-pill-text">2027</span><span>🎄</span>
   </div>
@@ -2545,9 +2778,9 @@
   </div>
 
   <!-- Bottom-right Version Badge -->
-  <button id="btn-version" type="button" class="version-badge" dir="ltr" aria-label="View changelog for v1.1.0">
+  <button id="btn-version" type="button" class="version-badge" dir="ltr" aria-label="View changelog for v1.2.0">
     <span class="version-dot" aria-hidden="true"></span>
-    <span>v1.1.0</span>
+    <span>v1.2.0</span>
   </button>
 
   <!-- Forgot Password Modal -->
@@ -2721,6 +2954,7 @@
           <textarea id="post-content" rows="2" class="doors-input !text-xs !py-2.5 resize-none" placeholder="Share a run, tip, or DOORS theory..."></textarea>
           <div class="flex items-center justify-between gap-3">
             <span id="post-error" class="text-[11px] text-red-400 hidden"></span>
+            <span id="community-live-badge" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide border border-amber-400/40 bg-amber-950/40 text-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Local</span></span>
             <button type="submit" class="btn-brass !w-auto !px-5 !py-2 text-xs ms-auto" data-i18n-h="postBtn">Post Update</button>
           </div>
         </form>
@@ -2747,7 +2981,7 @@
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" id="home-btn-track" class="home-chip-btn">♫ Dawn</button>
-          <button type="button" id="home-btn-changelog" class="home-chip-btn">v1.1.0 Changelog</button>
+          <button type="button" id="home-btn-changelog" class="home-chip-btn">v1.2.0 Changelog</button>
           <button type="button" id="home-btn-signout-2" class="home-chip-btn !border-red-500/40 !text-red-200" data-i18n-h="signOut">Sign Out</button>
         </div>
       </section>
@@ -2872,7 +3106,7 @@
       <button id="close-changelog" type="button" class="absolute top-4 end-4 text-[#ede3d2]/55 hover:text-white text-lg leading-none" aria-label="Close">×</button>
       <div class="flex items-center gap-2 mb-1">
         <span class="version-dot" aria-hidden="true"></span>
-        <span class="text-xs font-bold tracking-[0.16em] uppercase text-[#fde047]">v1.1.0 • 2027</span>
+        <span class="text-xs font-bold tracking-[0.16em] uppercase text-[#fde047]">v1.2.0 • 2027</span>
       </div>
       <h3 id="changelog-title" class="text-lg font-bold text-[#fbf7ef] mb-1">What's New</h3>
       <p id="changelog-subtitle" class="text-xs text-[#e7dccb]/65 mb-4">Initial release — Authentication & Lobby Vibes</p>
@@ -2893,28 +3127,45 @@
     <canvas id="death-canvas" aria-hidden="true"></canvas>
     <div class="death-content">
       <div class="death-emblem" aria-hidden="true">
-        <!-- Upgraded Sculpted Crescent Moon (Guiding Light) -->
-        <svg class="death-moon" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <radialGradient id="moonHalo" cx="42%" cy="45%" r="55%">
-              <stop offset="0%" stop-color="#e0f7ff" stop-opacity="0.55" />
-              <stop offset="55%" stop-color="#38bdf8" stop-opacity="0.18" />
-              <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
-            </radialGradient>
-            <linearGradient id="moonBody" x1="20%" y1="10%" x2="80%" y2="90%">
-              <stop offset="0%" stop-color="#f0faff" />
-              <stop offset="48%" stop-color="#bae6fd" />
-              <stop offset="100%" stop-color="#60a5fa" />
-            </linearGradient>
-          </defs>
-          <circle cx="40" cy="40" r="34" fill="url(#moonHalo)" />
-          <path d="M46.5 14C34.2 15.6 24.8 26.2 24.8 39C24.8 52.9 36.1 64.2 50 64.2C54.3 64.2 58.3 63.1 61.8 61.2C56.8 67.5 49.1 71.5 40.4 71.5C25.3 71.5 13 59.2 13 44.1C13 29.6 24.3 17.7 38.6 16.8C41.3 16.6 44 16.9 46.5 14Z"
-                fill="url(#moonBody)" />
-          <path d="M55 18 L56.6 23.2 L61.8 24.8 L56.6 26.4 L55 31.6 L53.4 26.4 L48.2 24.8 L53.4 23.2 Z"
-                fill="#ffffff" opacity="0.92" />
-        </svg>
+        <!-- Grand Sculpted Crescent Moon (Guiding Light / Moon Light) -->
+        <div class="moon-stage">
+          <div class="moon-aura"></div>
+          <div class="moon-ring"></div>
+          <svg class="death-moon" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="moonHalo" cx="46%" cy="48%" r="52%">
+                <stop offset="0%" stop-color="#f0faff" stop-opacity="0.62" />
+                <stop offset="48%" stop-color="#38bdf8" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#38bdf8" stop-opacity="0" />
+              </radialGradient>
+              <linearGradient id="moonBody" x1="18%" y1="10%" x2="82%" y2="92%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="38%" stop-color="#e0f7ff" />
+                <stop offset="72%" stop-color="#7dd3fc" />
+                <stop offset="100%" stop-color="#38bdf8" />
+              </linearGradient>
+              <linearGradient id="moonInnerEdge" x1="25%" y1="15%" x2="75%" y2="85%">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.1" />
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="60" r="54" fill="url(#moonHalo)" />
+            <path d="M70 14C48.5 16.5 32 34.8 32 57C32 80.7 51.3 100 75 100C82.4 100 89.2 98.1 95.2 94.8C86.6 105.6 73.4 112.5 58.6 112.5C32.7 112.5 11.7 91.5 11.7 65.6C11.7 40.7 31.1 20.3 55.6 18.8C60.5 18.5 65.6 18.9 70 14Z"
+                  fill="url(#moonBody)" />
+            <path d="M62 21C45.5 25 34.2 39.8 34.2 57C34.2 76.2 47.4 92.3 65.2 96.7"
+                  stroke="url(#moonInnerEdge)" stroke-width="1.8" stroke-linecap="round" opacity="0.7" />
+            <!-- Guiding Light Starlight Sparkles -->
+            <path d="M84 23 L86.5 31.2 L94.7 33.7 L86.5 36.2 L84 44.4 L81.5 36.2 L73.3 33.7 L81.5 31.2 Z"
+                  fill="#ffffff" opacity="0.96" />
+            <path d="M98 48 L99.4 52.4 L103.8 53.8 L99.4 55.2 L98 59.6 L96.6 55.2 L92.2 53.8 L96.6 52.4 Z"
+                  fill="#e0f7ff" opacity="0.88" />
+            <circle cx="71" cy="46" r="2.2" fill="#f0faff" opacity="0.82" />
+            <circle cx="88" cy="68" r="1.8" fill="#bae6fd" opacity="0.72" />
+            <circle cx="24" cy="28" r="1.6" fill="#e0f7ff" opacity="0.65" />
+          </svg>
+        </div>
 
-        <!-- Upgraded Crisp Faceted DOORS Cracked Skull -->
+        <!-- Subtle Faceted DOORS Cracked Skull -->
         <svg class="death-skull" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="skullMain" x1="15%" y1="10%" x2="85%" y2="95%">
@@ -2949,14 +3200,34 @@
         </svg>
       </div>
 
-      <div class="death-line-stage">
-        <h2 id="death-line-1" class="death-line text-2xl sm:text-3xl font-extrabold text-[#f0faff]">You got kicked by Dread...</h2>
-        <p id="death-line-2" class="death-line text-base sm:text-lg font-medium text-[#bae6fd]/95 leading-relaxed max-w-lg">Next time, sign in as fast as possible before it reaches midnight.</p>
-        <p id="death-line-3" class="death-line text-xl sm:text-2xl font-bold text-[#7dd3fc] tracking-wide">I believe in you.</p>
+      <div class="moonlight-badge">
+        <span aria-hidden="true">☾</span>
+        <span id="death-badge-txt">Guiding Light • Moon Light</span>
+      </div>
+
+      <div class="moonlight-card">
+        <div class="death-line-stage">
+          <h2 id="death-line-1" class="death-line text-xl sm:text-2xl md:text-3xl font-extrabold text-[#f0faff] leading-snug">You got kicked by Dread...</h2>
+          <p id="death-line-2" class="death-line text-base sm:text-lg font-medium text-[#e0f7ff]/95 leading-relaxed max-w-lg">Next time, sign in as fast as possible before it reaches midnight.</p>
+          <p id="death-line-3" class="death-line text-lg sm:text-2xl font-bold text-[#7dd3fc] leading-snug tracking-wide">I believe in you.</p>
+        </div>
+
+        <div class="death-progress-row" aria-hidden="true">
+          <div class="death-dots">
+            <span id="death-dot-1" class="death-dot active"></span>
+            <span id="death-dot-2" class="death-dot"></span>
+            <span id="death-dot-3" class="death-dot"></span>
+          </div>
+          <span id="death-step-label" class="death-step-label">1 / 3</span>
+        </div>
       </div>
 
       <p id="death-click-hint" class="death-click-hint">Click anywhere to continue</p>
-      <button id="btn-revive" type="button" class="btn-revive">Try Again</button>
+
+      <div class="death-actions">
+        <button id="btn-next-msg" type="button" class="btn-next-msg">✦ Another message</button>
+        <button id="btn-revive" type="button" class="btn-revive">Try Again</button>
+      </div>
     </div>
   </div>
 
@@ -3193,7 +3464,7 @@
         introBackdoor: "Opening The Backdoor...",
         trackDawn: "♫ Dawn",
         trackDusk: "♫ Dusk",
-        changelogTitle: "What's New in v1.1.0",
+        changelogTitle: "What's New in v1.2.0",
         changelogSubtitle: "Winter & New Year 2027 Edition — Hotel Lights & Full Settings",
         changelogItems: [
           "New Holiday 2027 & Christmas Hotel theme: antique brass/frost string lights, festive card trim & a subtle 2027 winter badge (toggleable anytime in Settings).",
@@ -3282,7 +3553,7 @@
         introBackdoor: "جاري فتح الباك دور...",
         trackDawn: "♫ Dawn",
         trackDusk: "♫ Dusk",
-        changelogTitle: "الجديد في الإصدار v1.1.0",
+        changelogTitle: "الجديد في الإصدار v1.2.0",
         changelogSubtitle: "تحديث الكريسماس والعام الجديد 2027 — أضواء الفندق والإعدادات الكاملة",
         changelogItems: [
           "ثيم الكريسماس و 2027 الجديد بروح DOORS: زينة أضواء نحاسية وثلجية أعلى الشاشة، ولمسة ذهبية خفيفة، وشارة 2027 الشتوية (تقدر تقفله أو تشغله من الإعدادات).",
@@ -3431,9 +3702,17 @@
       const dl2 = document.getElementById("death-line-2");
       const dl3 = document.getElementById("death-line-3");
       const drev = document.getElementById("btn-revive");
-      if (dl1) dl1.textContent = t.dreadLine1;
-      if (dl2) dl2.textContent = t.dreadLine2;
-      if (dl3) dl3.textContent = t.dreadLine3;
+      if (typeof renderCurrentDeathPack === "function" && Array.isArray(window.__moonlightPacks)) {
+        renderCurrentDeathPack();
+      } else {
+        if (dl1) dl1.textContent = t.dreadLine1;
+        if (dl2) dl2.textContent = t.dreadLine2;
+        if (dl3) dl3.textContent = t.dreadLine3;
+      }
+      const dBadge = document.getElementById("death-badge-txt");
+      if (dBadge) dBadge.textContent = currentLang === "ar" ? "الضوء الهادي • ضوء القمر" : "Guiding Light • Moon Light";
+      const dNext = document.getElementById("btn-next-msg");
+      if (dNext) dNext.textContent = currentLang === "ar" ? "✦ رسالة أخرى" : "✦ Another message";
       if (drev) drev.textContent = t.dreadRevive;
       const createdByEl = document.getElementById("txt-created-by");
       if (createdByEl) createdByEl.textContent = t.createdBy;
@@ -3527,8 +3806,14 @@
       }
     });
 
-    // Sign In submit
-    document.getElementById("form-signin").addEventListener("submit", (e) => {
+    function canUseLiveFirebase() {
+      return !!(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.authDomain && FIREBASE_CONFIG.projectId &&
+        (location.protocol === "https:" || location.protocol === "http:") &&
+        location.hostname && !location.hostname.includes("googleusercontent.com"));
+    }
+
+    // Sign In submit (Firebase Email/Password + Email Verification check)
+    document.getElementById("form-signin").addEventListener("submit", async (e) => {
       e.preventDefault();
       clearErrors();
       const t = I18N[currentLang];
@@ -3540,6 +3825,46 @@
       if (!isValidEmail(email)) return showError("signin-error", t.errEmail, emailEl);
       if (pw.length < 6) return showError("signin-error", t.errPassword, pwEl);
 
+      if (canUseLiveFirebase()) {
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          const { auth, fbAuth } = await loadFirebaseAuth();
+          const cred = await fbAuth.signInWithEmailAndPassword(auth, email, pw);
+          const u = cred.user;
+          if (!u.emailVerified) {
+            try { await fbAuth.sendEmailVerification(u); } catch {}
+            await fbAuth.signOut(auth);
+            const msg = currentLang === "ar"
+              ? "لازم تفعّل إيميلك الأول! بعتنالك رابط تفعيل جديد (راجع الوارد والـ Spam)."
+              : "Please verify your email first! We sent a fresh link (check Inbox & Spam).";
+            showError("signin-error", msg, emailEl);
+            showToast(msg, 8000);
+            return;
+          }
+          enterWelcome({
+            uid: u.uid || "",
+            username: u.displayName || email.split("@")[0] || "Explorer",
+            email: u.email || email,
+            provider: "email"
+          });
+          showToast(t.toastSignedIn(u.displayName || "Explorer"));
+        } catch (err) {
+          const code = (err && err.code) || "";
+          if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+            showError("signin-error", t.errWrongCreds, pwEl);
+          } else if (code === "auth/too-many-requests") {
+            showError("signin-error", currentLang === "ar" ? "محاولات كتير، استنى شوية وحاول تاني." : "Too many attempts. Please wait a moment.", pwEl);
+          } else {
+            showError("signin-error", (currentLang === "ar" ? "خطأ تسجيل الدخول: " : "Sign-in error: ") + (code || err.message), pwEl);
+          }
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+        return;
+      }
+
+      // Local fallback inside preview sandbox
       const users = safeGet(STORAGE_USERS_KEY, []);
       const found = users.find(u => u.email === email && u.password === pw);
       if (found) {
@@ -3550,8 +3875,8 @@
       }
     });
 
-    // Sign Up submit
-    document.getElementById("form-signup").addEventListener("submit", (e) => {
+    // Sign Up submit (Firebase Email/Password + automatic Verification Link)
+    document.getElementById("form-signup").addEventListener("submit", async (e) => {
       e.preventDefault();
       clearErrors();
       const t = I18N[currentLang];
@@ -3570,11 +3895,46 @@
       if (pw.length < 6) return showError("signup-error", t.errPassword, pwEl);
       if (pw !== cf) return showError("signup-error", t.errMatch, cfEl);
 
+      if (canUseLiveFirebase()) {
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          const { auth, fbAuth } = await loadFirebaseAuth();
+          const cred = await fbAuth.createUserWithEmailAndPassword(auth, email, pw);
+          const u = cred.user;
+          try { await fbAuth.updateProfile(u, { displayName: username }); } catch {}
+          await fbAuth.sendEmailVerification(u);
+          await fbAuth.signOut(auth);
+          document.getElementById("signin-email").value = email;
+          pwEl.value = "";
+          cfEl.value = "";
+          switchView("signin");
+          const msg = currentLang === "ar"
+            ? "تم إنشاء الحساب! بعتنالك رابط تفعيل على إيميلك — فعّله وبعدين سجّل دخول (راجع الـ Spam)."
+            : "Account created! Check your email (and Spam) for the verification link, then sign in.";
+          showToast(msg, 9000);
+        } catch (err) {
+          const code = (err && err.code) || "";
+          if (code === "auth/email-already-in-use") {
+            showError("signup-error", t.errExists, emailEl);
+          } else if (code === "auth/weak-password") {
+            showError("signup-error", t.errPassword, pwEl);
+          } else if (code === "auth/operation-not-allowed") {
+            showError("signup-error", currentLang === "ar" ? "فعّل Email/Password من Firebase Authentication الأول." : "Enable Email/Password in Firebase Authentication first.", emailEl);
+          } else {
+            showError("signup-error", (currentLang === "ar" ? "خطأ إنشاء الحساب: " : "Sign-up error: ") + (code || err.message), emailEl);
+          }
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+        return;
+      }
+
+      // Local fallback inside preview sandbox
       const users = safeGet(STORAGE_USERS_KEY, []);
       if (users.some(u => u.email === email)) {
         return showError("signup-error", t.errExists, emailEl);
       }
-
       users.push({ username, email, password: pw });
       safeSet(STORAGE_USERS_KEY, users);
       enterWelcome({ username, email, provider: "email" });
@@ -3582,14 +3942,20 @@
     });
 
     // Sign Out
-    document.getElementById("btn-signout").addEventListener("click", () => {
+    document.getElementById("btn-signout").addEventListener("click", async () => {
+      if (canUseLiveFirebase()) {
+        try {
+          const { auth, fbAuth } = await loadFirebaseAuth();
+          await fbAuth.signOut(auth);
+        } catch {}
+      }
       currentUser = null;
       safeRemove(STORAGE_SESSION_KEY);
       switchView("signin");
       showToast(I18N[currentLang].toastSignedOut);
     });
 
-    // Forgot Password Modal
+    // Forgot Password Modal (Firebase Password Reset Email)
     document.getElementById("btn-forgot").addEventListener("click", () => {
       document.getElementById("forgot-email").value = document.getElementById("signin-email").value;
       document.getElementById("modal-forgot").classList.remove("hidden");
@@ -3597,13 +3963,27 @@
     document.getElementById("close-forgot").addEventListener("click", () => {
       document.getElementById("modal-forgot").classList.add("hidden");
     });
-    document.getElementById("form-forgot").addEventListener("submit", (e) => {
+    document.getElementById("form-forgot").addEventListener("submit", async (e) => {
       e.preventDefault();
       clearErrors();
       const t = I18N[currentLang];
       const emailEl = document.getElementById("forgot-email");
-      const email = emailEl.value.trim();
+      const email = emailEl.value.trim().toLowerCase();
       if (!isValidEmail(email)) return showError("forgot-error", t.errEmail, emailEl);
+
+      if (canUseLiveFirebase()) {
+        try {
+          const { auth, fbAuth } = await loadFirebaseAuth();
+          await fbAuth.sendPasswordResetEmail(auth, email);
+          document.getElementById("modal-forgot").classList.add("hidden");
+          showToast(t.toastResetSent(email), 7000);
+        } catch (err) {
+          const code = (err && err.code) || "";
+          showError("forgot-error", (currentLang === "ar" ? "تعذر الإرسال: " : "Reset error: ") + (code || err.message), emailEl);
+        }
+        return;
+      }
+
       document.getElementById("modal-forgot").classList.add("hidden");
       showToast(t.toastResetSent(email));
     });
@@ -3627,6 +4007,7 @@
           if (res && res.user) {
             const gUser = res.user;
             enterWelcome({
+              uid: gUser.uid || "",
               username: gUser.displayName || "Explorer",
               email: gUser.email || "",
               provider: "google"
@@ -3648,6 +4029,7 @@
             const result = await fbAuth.signInWithPopup(auth, provider);
             const gUser = result.user;
             enterWelcome({
+              uid: gUser.uid || "",
               username: gUser.displayName || "Explorer",
               email: gUser.email || "",
               provider: "google"
@@ -4514,18 +4896,155 @@
         // Play Guiding Light OST as soon as the Death Screen appears
         playEventAudio(audioGuiding, 0.70);
 
+        // Pick a fresh Guiding Light message pack on each encounter
+        pickDeathPack(true);
+
         // Cross-fade into Guiding Light blue glow & show Line 1 (click anywhere to advance!)
         deathStep = 1;
+        updateDeathDots(1);
         const clickHint = document.getElementById("death-click-hint");
         if (clickHint) clickHint.classList.remove("hidden");
+        const nextBtn = document.getElementById("btn-next-msg");
+        if (nextBtn) nextBtn.classList.remove("show");
         deathTimers.push(setTimeout(() => {
           deathScreenEl.classList.add("guiding-tint");
-        }, 700));
+        }, 650));
         deathTimers.push(setTimeout(() => {
           deathLine1.classList.remove("hide");
           deathLine1.classList.add("show");
-        }, 1100));
+        }, 1050));
       }, 2000));
+    }
+
+    // Curated Guiding Light (Moon Light) Message Packs — EN & AR
+    const MOONLIGHT_PACKS = window.__moonlightPacks = [
+      {
+        en: [
+          "You got kicked by Dread...",
+          "Next time, sign in as fast as possible before it reaches midnight.",
+          "I believe in you."
+        ],
+        ar: [
+          "لقد طردك Dread...",
+          "في المرة القادمة، سجّل دخولك بأسرع ما يمكن قبل أن تصل الساعة لمنتصف الليل.",
+          "أنا أؤمن بك."
+        ]
+      },
+      {
+        en: [
+          "Time ran out while the hall stayed quiet.",
+          "Whenever the chimes begin to echo, Dread isn't far behind. Move briskly!",
+          "Keep your light steady — you'll make it through."
+        ],
+        ar: [
+          "انتهى الوقت بينما ظل الممر صامتًا.",
+          "عندما تبدأ الأجراس في الرنين، Dread لا يكون بعيدًا. تحرّك بسرعة!",
+          "أبقِ نورك ثابتًا — ستنجح هذه المرة."
+        ]
+      },
+      {
+        en: [
+          "Even the bravest explorers lose track of the clock.",
+          "Tip: you can always step in as a Guest if you're racing the midnight strike.",
+          "The moon will guide you back whenever you're ready."
+        ],
+        ar: [
+          "حتى أشجع المستكشفين ينسون النظر إلى الساعة أحيانًا.",
+          "نصيحة: يمكنك الدخول كضيف في أي وقت إذا كنت تسابق دقات منتصف الليل.",
+          "ضوء القمر سيهديك للعودة متى كنت مستعدًا."
+        ]
+      },
+      {
+        en: [
+          "Dread caught you stalling under the moonlight.",
+          "At least it wasn't Ambush coming back for round four... probably.",
+          "Shake it off and open the next door!"
+        ],
+        ar: [
+          "أمسك بك Dread وأنت متأخر تحت ضوء القمر.",
+          "على الأقل لم يكن Ambush عائدًا في الجولة الرابعة... على الأرجح.",
+          "انهض وافتح الباب القادم!"
+        ]
+      },
+      {
+        en: [
+          "A whisper echoed from behind the velvet curtain...",
+          "Guiding Light watches over The Hotel and The Mines. Listen closely to its chimes.",
+          "You're closer to the truth than you think."
+        ],
+        ar: [
+          "همسة ترددت من خلف الستار المخملي...",
+          "الضوء الهادي يراقب الفندق والمناجم. أنصت جيدًا إلى رنينه الهادئ.",
+          "أنت أقرب إلى الحقيقة مما تظن."
+        ]
+      },
+      {
+        en: [
+          "Midnight struck — and the shadows stretched.",
+          "Remember: Rush flickers the lights, Eyes punishes your gaze, and Dread punishes your patience.",
+          "Now you know the rhythm. Try again, champion."
+        ],
+        ar: [
+          "دقّت منتصف الليل — وتمدّدت الظلال.",
+          "تذكّر: Rush يومض الأنوار، Eyes يعاقب النظرات، و Dread يعاقب الانتظار الطويل.",
+          "الآن فهمت الإيقاع. حاول مجددًا يا بطل."
+        ]
+      },
+      {
+        en: [
+          "Still awake in 2027? The Hotel never sleeps either.",
+          "Whether you're reading entity journals or chasing high scores, don't let the timer hit 00:00.",
+          "May your next run be blessed with Crucifixes and calm hallways."
+        ],
+        ar: [
+          "ما زلت ساهرًا في 2027؟ الفندق لا ينام أيضًا.",
+          "سواء كنت تقرأ يوميات الكيانات أو تتصفح المجتمع، لا تدع العداد يصل إلى 00:00.",
+          "أتمنى لك جولة قادمة هادئة ومليئة بالمفاجآت الجميلة."
+        ]
+      },
+      {
+        en: [
+          "Do not be discouraged by the cracked skull.",
+          "Every fall inside the Hotel teaches you something new about surviving the dark.",
+          "Take a breath. The crescent moon is shining for you."
+        ],
+        ar: [
+          "لا تيأس أبدًا عند رؤية الجمجمة المتصدّعة.",
+          "كل سقوط داخل الفندق يعلّمك سرًا جديدًا للنجاة في الظلام.",
+          "خذ نفسًا عميقًا. هذا الهلال المضيء يسطع لأجلك."
+        ]
+      }
+    ];
+
+    let currentDeathPackIdx = 0;
+    function updateDeathDots(step) {
+      const d1 = document.getElementById("death-dot-1");
+      const d2 = document.getElementById("death-dot-2");
+      const d3 = document.getElementById("death-dot-3");
+      const lbl = document.getElementById("death-step-label");
+      [d1, d2, d3].forEach((d, idx) => {
+        if (d) d.classList.toggle("active", idx + 1 === step);
+      });
+      if (lbl) lbl.textContent = `${step} / 3`;
+    }
+
+    function renderCurrentDeathPack() {
+      const pack = MOONLIGHT_PACKS[currentDeathPackIdx % MOONLIGHT_PACKS.length];
+      const arr = currentLang === "ar" ? pack.ar : pack.en;
+      if (deathLine1) deathLine1.textContent = arr[0];
+      if (deathLine2) deathLine2.textContent = arr[1];
+      if (deathLine3) deathLine3.textContent = arr[2];
+    }
+
+    function pickDeathPack(allowFirst) {
+      if (MOONLIGHT_PACKS.length <= 1) {
+        currentDeathPackIdx = 0;
+      } else if (allowFirst) {
+        currentDeathPackIdx = Math.floor(Math.random() * MOONLIGHT_PACKS.length);
+      } else {
+        currentDeathPackIdx = (currentDeathPackIdx + 1) % MOONLIGHT_PACKS.length;
+      }
+      renderCurrentDeathPack();
     }
 
     function resetFromDread() {
@@ -4539,13 +5058,33 @@
       dreadAttackEl.classList.remove("active");
       document.body.classList.remove("dread-approaching");
       deathScreenEl.classList.remove("active", "guiding-tint");
-      [deathLine1, deathLine2, deathLine3, btnRevive].forEach(el => el.classList.remove("show", "hide"));
+      const nextBtn = document.getElementById("btn-next-msg");
+      [deathLine1, deathLine2, deathLine3, btnRevive].forEach(el => { if (el) el.classList.remove("show", "hide"); });
+      if (nextBtn) nextBtn.classList.remove("show");
+      updateDeathDots(1);
       renderClock();
       playSfx("unlock");
       if (!userManuallyMuted) startMusic();
     }
 
     let deathStep = 0;
+    const btnNextMsg = document.getElementById("btn-next-msg");
+    if (btnNextMsg) btnNextMsg.addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (!deathScreenEl || !deathScreenEl.classList.contains("active")) return;
+      playSfx("click");
+      const clickHint = document.getElementById("death-click-hint");
+      [deathLine1, deathLine2, deathLine3].forEach(el => el.classList.remove("show", "hide"));
+      btnRevive.classList.remove("show");
+      btnNextMsg.classList.remove("show");
+      if (clickHint) clickHint.classList.remove("hidden");
+      pickDeathPack(false);
+      deathStep = 1;
+      updateDeathDots(1);
+      setTimeout(() => {
+        deathLine1.classList.add("show");
+      }, 220);
+    });
     if (btnRevive) btnRevive.addEventListener("click", (e) => {
       e.stopPropagation();
       resetFromDread();
@@ -4556,15 +5095,17 @@
         const clickHint = document.getElementById("death-click-hint");
         if (deathStep === 1) {
           deathStep = 2;
+          updateDeathDots(2);
           playSfx("click");
           deathLine1.classList.remove("show");
           deathLine1.classList.add("hide");
           setTimeout(() => {
             deathLine2.classList.remove("hide");
             deathLine2.classList.add("show");
-          }, 320);
+          }, 260);
         } else if (deathStep === 2) {
           deathStep = 3;
+          updateDeathDots(3);
           playSfx("click");
           deathLine2.classList.remove("show");
           deathLine2.classList.add("hide");
@@ -4573,7 +5114,8 @@
             deathLine3.classList.remove("hide");
             deathLine3.classList.add("show");
             btnRevive.classList.add("show");
-          }, 320);
+            if (btnNextMsg) btnNextMsg.classList.add("show");
+          }, 260);
         }
       });
     }
@@ -4614,7 +5156,13 @@
     // ADMIN TEST PANEL (NULLBRINE7 only + password gate)
     // =========================================================================
     const ADMIN_USERNAME = "NULLBRINE7";
-    let adminUnlocked = true;
+    const ADMIN_UID = "X8yt5Om753PbcWk9KsRagDd5ayD2";
+    function isCurrentUserAdmin() {
+      if (!currentUser) return false;
+      if (currentUser.uid && currentUser.uid === ADMIN_UID) return true;
+      return (currentUser.username || "").trim().toUpperCase() === ADMIN_USERNAME;
+    }
+    let adminUnlocked = false;
 
     const modalAdmin = document.getElementById("modal-admin");
     const btnAdmin = document.getElementById("btn-admin");
@@ -4629,9 +5177,16 @@
       adminErrorEl.classList.add("hidden");
       adminPwInput.value = "";
 
-      adminDeniedEl.classList.add("hidden");
+      const allowed = isCurrentUserAdmin();
+      adminUnlocked = allowed;
       adminLockEl.classList.add("hidden");
-      adminControlsEl.classList.remove("hidden");
+      if (allowed) {
+        adminDeniedEl.classList.add("hidden");
+        adminControlsEl.classList.remove("hidden");
+      } else {
+        adminControlsEl.classList.add("hidden");
+        adminDeniedEl.classList.remove("hidden");
+      }
       modalAdmin.classList.remove("hidden");
     }
 
@@ -5209,31 +5764,135 @@
       });
     }
 
+    // === Live Community Backend (Firebase Cloud Firestore v13.5.1) ===
+    const LIKED_KEY = "doors_liked_posts_v1";
+    let likedPostIds = new Set(Array.isArray(safeGet(LIKED_KEY, [])) ? safeGet(LIKED_KEY, []) : []);
+    let firestoreState = { ready: false, live: false, db: null, fs: null, unsub: null };
+
+    function escapeHtmlSafe(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function updateLiveBadge(mode) {
+      const b = document.getElementById("community-live-badge");
+      if (!b) return;
+      if (mode === "live") {
+        b.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide border border-emerald-400/50 bg-emerald-950/50 text-emerald-200";
+        b.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span><span>${currentLang === "ar" ? "لايف حقيقي" : "LIVE"}</span>`;
+      } else if (mode === "connecting") {
+        b.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide border border-sky-400/40 bg-sky-950/40 text-sky-200";
+        b.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span><span>${currentLang === "ar" ? "جاري الاتصال..." : "Connecting..."}</span>`;
+      } else {
+        b.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold tracking-wide border border-amber-400/40 bg-amber-950/40 text-amber-200";
+        b.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>${currentLang === "ar" ? "محلي" : "Local"}</span>`;
+      }
+    }
+
+    async function initLiveCommunity() {
+      if (firestoreState.ready) return;
+      const canConnect = FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId &&
+        (location.protocol === "https:" || location.protocol === "http:") &&
+        location.hostname && !location.hostname.includes("googleusercontent.com");
+      if (!canConnect) {
+        updateLiveBadge("local");
+        return;
+      }
+      firestoreState.ready = true;
+      updateLiveBadge("connecting");
+      try {
+        const [{ initializeApp, getApps }, fs] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js")
+        ]);
+        const app = getApps().length ? getApps()[0] : initializeApp(FIREBASE_CONFIG);
+        const db = fs.getFirestore(app);
+        firestoreState.db = db;
+        firestoreState.fs = fs;
+
+        const q = fs.query(
+          fs.collection(db, "community_posts"),
+          fs.orderBy("createdAtMs", "desc"),
+          fs.limit(60)
+        );
+        firestoreState.unsub = fs.onSnapshot(q, (snap) => {
+          firestoreState.live = true;
+          updateLiveBadge("live");
+          const rows = [];
+          snap.forEach((docSnap) => {
+            const d = docSnap.data() || {};
+            rows.push({
+              id: docSnap.id,
+              authorUid: d.authorUid || "",
+              author: d.author || "Explorer",
+              role: d.role || "Explorer",
+              floor: d.floor || "hotel",
+              cat: d.cat || "tip",
+              text: d.text || "",
+              likes: typeof d.likes === "number" ? d.likes : 0,
+              liked: likedPostIds.has(docSnap.id),
+              comments: Array.isArray(d.comments) ? d.comments : [],
+              isRemote: true
+            });
+          });
+          if (rows.length > 0) {
+            homePosts = rows;
+          } else {
+            homePosts = DEFAULT_POSTS.slice();
+          }
+          renderHomeCommunity();
+        }, (err) => {
+          console.warn("Firestore live feed fallback:", err);
+          firestoreState.live = false;
+          updateLiveBadge("local");
+        });
+      } catch (err) {
+        console.warn("Firestore load skipped:", err);
+        firestoreState.live = false;
+        updateLiveBadge("local");
+      }
+    }
+
     function renderHomeCommunity() {
       const list = document.getElementById("community-feed-list");
       const statPosts = document.getElementById("home-stat-posts");
       if (statPosts) statPosts.textContent = String(homePosts.length);
+      updateLiveBadge(firestoreState.live ? "live" : "local");
       if (!list) return;
       const ht = HOME_I18N[currentLang];
+      const me = (currentUser?.username || "Explorer").trim();
+      const isAdmin = isCurrentUserAdmin();
       list.innerHTML = homePosts.map(p => {
-        const text = p.text || (currentLang === "ar" ? p.textAr : p.textEn);
+        const rawText = p.text || (currentLang === "ar" ? p.textAr : p.textEn);
+        const text = escapeHtmlSafe(rawText);
+        const safeAuthor = escapeHtmlSafe(p.author || "Explorer");
         const catLbl = p.cat === "speedrun" ? ht.catSpeedrun : (p.cat === "lore" ? ht.catLore : ht.catTip);
-        const commentsHtml = (p.comments || []).map(c => `<div class="text-[11px] text-[#e7dccb]/80 bg-black/30 rounded-lg px-2.5 py-1.5"><span class="font-bold text-[#e4ba6c]">${c.author}:</span> ${c.text}</div>`).join("");
+        const isLiked = p.isRemote ? likedPostIds.has(p.id) : !!p.liked;
+        const myUid = currentUser?.uid || "";
+        const canDel = (p.isRemote || String(p.id).startsWith("p_")) && (isAdmin || (myUid && p.authorUid && p.authorUid === myUid) || (!p.isRemote && (p.author || "").toUpperCase() === me.toUpperCase()));
+        const commentsHtml = (p.comments || []).map(c => `<div class="text-[11px] text-[#e7dccb]/80 bg-black/30 rounded-lg px-2.5 py-1.5 break-words"><span class="font-bold ${(c.author || "").toUpperCase() === "NULLBRINE7" ? "text-[#ff6b6b]" : "text-[#e4ba6c]"}">${escapeHtmlSafe(c.author || "Explorer")}:</span> ${escapeHtmlSafe(c.text || "")}</div>`).join("");
         return `
-          <article class="home-card space-y-2.5" data-post-id="${p.id}">
+          <article class="home-card space-y-2.5" data-post-id="${escapeHtmlSafe(p.id)}">
             <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
               <div class="flex items-center gap-2">
-                <span class="font-extrabold ${p.author === "NULLBRINE7" ? "text-[#ff6b6b]" : "text-[#fbf7ef]"}">${p.author}</span>
-                <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] text-[#e7dccb]/75">${getFloorObj(p.floor).name}</span>
-                <span class="px-2 py-0.5 rounded-full bg-[#e4ba6c]/15 text-[10px] text-[#fde68a]">${catLbl}</span>
+                <span class="font-extrabold ${(p.author || "").toUpperCase() === "NULLBRINE7" ? "text-[#ff6b6b]" : "text-[#fbf7ef]"}">${safeAuthor}</span>
+                <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] text-[#e7dccb]/75">${escapeHtmlSafe(getFloorObj(p.floor).name)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#e4ba6c]/15 text-[10px] text-[#fde68a]">${escapeHtmlSafe(catLbl)}</span>
               </div>
-              <button type="button" class="home-chip-btn !py-1 !px-2.5 ${p.liked ? "!border-red-400/60 !text-red-300" : ""}" data-like-id="${p.id}">♥ ${p.likes}</button>
+              <div class="flex items-center gap-1.5">
+                <button type="button" class="home-chip-btn !py-1 !px-2.5 ${isLiked ? "!border-red-400/60 !text-red-300" : ""}" data-like-id="${escapeHtmlSafe(p.id)}">♥ ${p.likes}</button>
+                ${canDel ? `<button type="button" class="home-chip-btn !py-1 !px-2 !border-red-500/35 !text-red-300/80" data-del-id="${escapeHtmlSafe(p.id)}" title="${currentLang === "ar" ? "حذف" : "Delete"}">🗑</button>` : ""}
+              </div>
             </div>
-            <p class="text-xs text-[#f4efe6]/90 leading-relaxed">${text}</p>
+            <p class="text-xs text-[#f4efe6]/90 leading-relaxed break-words">${text}</p>
             <div class="space-y-1.5 pt-1 border-t border-white/5">
               ${commentsHtml}
-              <form class="flex gap-2 mt-1" data-comment-form="${p.id}">
-                <input type="text" class="doors-input !py-1.5 !text-[11px]" placeholder="${ht.commentPh}" />
+              <form class="flex gap-2 mt-1" data-comment-form="${escapeHtmlSafe(p.id)}">
+                <input type="text" maxlength="280" class="doors-input !py-1.5 !text-[11px]" placeholder="${ht.commentPh}" />
                 <button type="submit" class="home-chip-btn shrink-0">${ht.sendBtn}</button>
               </form>
             </div>
@@ -5242,27 +5901,84 @@
       }).join("");
 
       list.querySelectorAll("[data-like-id]").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const post = homePosts.find(x => x.id === btn.dataset.likeId);
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.likeId;
+          const post = homePosts.find(x => x.id === id);
           if (!post) return;
-          post.liked = !post.liked;
-          post.likes += post.liked ? 1 : -1;
-          safeSet(STORAGE_POSTS_KEY, homePosts);
-          renderHomeCommunity();
+          if (firestoreState.live && post.isRemote) {
+            const { db, fs } = firestoreState;
+            const nowLiked = !likedPostIds.has(id);
+            if (nowLiked) likedPostIds.add(id); else likedPostIds.delete(id);
+            safeSet(LIKED_KEY, Array.from(likedPostIds));
+            try {
+              await fs.updateDoc(fs.doc(db, "community_posts", id), {
+                likes: fs.increment(nowLiked ? 1 : -1)
+              });
+            } catch (err) {
+              console.warn("Like update failed:", err);
+              showToast((currentLang === "ar" ? "تعذر تحديث اللايك: " : "Like error: ") + (err.code || err.message), 6000);
+            }
+          } else {
+            post.liked = !post.liked;
+            post.likes += post.liked ? 1 : -1;
+            safeSet(STORAGE_POSTS_KEY, homePosts);
+            renderHomeCommunity();
+          }
         });
       });
+
+      list.querySelectorAll("[data-del-id]").forEach(btn => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.delId;
+          const post = homePosts.find(x => x.id === id);
+          if (!post) return;
+          if (firestoreState.live && post.isRemote) {
+            const { db, fs } = firestoreState;
+            try {
+              await fs.deleteDoc(fs.doc(db, "community_posts", id));
+              showToast(currentLang === "ar" ? "تم حذف البوست" : "Post deleted");
+            } catch (err) {
+              showToast((currentLang === "ar" ? "تعذر الحذف: " : "Delete error: ") + (err.code || err.message), 6000);
+            }
+          } else {
+            homePosts = homePosts.filter(x => x.id !== id);
+            safeSet(STORAGE_POSTS_KEY, homePosts);
+            renderHomeCommunity();
+          }
+        });
+      });
+
       list.querySelectorAll("[data-comment-form]").forEach(form => {
-        form.addEventListener("submit", (e) => {
+        form.addEventListener("submit", async (e) => {
           e.preventDefault();
           const inp = form.querySelector("input");
-          const val = (inp.value || "").trim();
+          const val = (inp.value || "").trim().slice(0, 280);
           if (!val) return;
-          const post = homePosts.find(x => x.id === form.dataset.commentForm);
+          const id = form.dataset.commentForm;
+          const post = homePosts.find(x => x.id === id);
           if (!post) return;
-          post.comments = post.comments || [];
-          post.comments.push({ author: currentUser?.username || "Explorer", text: val });
-          safeSet(STORAGE_POSTS_KEY, homePosts);
-          renderHomeCommunity();
+          const newComment = { author: currentUser?.username || "Explorer", text: val, ts: Date.now() };
+          if (firestoreState.live && post.isRemote) {
+            const { db, fs } = firestoreState;
+            inp.disabled = true;
+            try {
+              await fs.updateDoc(fs.doc(db, "community_posts", id), {
+                comments: fs.arrayUnion(newComment)
+              });
+              inp.value = "";
+              playSfx("click");
+            } catch (err) {
+              console.warn("Comment failed:", err);
+              showToast((currentLang === "ar" ? "تعذر إرسال التعليق: " : "Comment error: ") + (err.code || err.message), 6000);
+            } finally {
+              inp.disabled = false;
+            }
+          } else {
+            post.comments = post.comments || [];
+            post.comments.push(newComment);
+            safeSet(STORAGE_POSTS_KEY, homePosts);
+            renderHomeCommunity();
+          }
         });
       });
     }
@@ -5303,7 +6019,7 @@
       document.getElementById("home-hero-title").textContent = ht.welcomeTitle(uName);
       document.getElementById("home-hero-sub").textContent = ht.welcomeSub;
       const roleEl = document.getElementById("home-user-role");
-      if (uName.toUpperCase() === "NULLBRINE7") {
+      if (isCurrentUserAdmin()) {
         roleEl.className = "light-pill ml";
         roleEl.textContent = ht.roleAdmin;
       } else if (currentUser?.provider === "guest") {
@@ -5381,33 +6097,126 @@
     });
     document.getElementById("entity-search")?.addEventListener("input", renderHomeEntities);
 
-    document.getElementById("community-form")?.addEventListener("submit", (e) => {
+    document.getElementById("community-form")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const inp = document.getElementById("post-content");
       const err = document.getElementById("post-error");
-      const text = (inp.value || "").trim();
+      const text = (inp.value || "").trim().slice(0, 600);
       if (!text) {
         err.textContent = HOME_I18N[currentLang].postEmpty;
         err.classList.remove("hidden");
         return;
       }
       err.classList.add("hidden");
-      homePosts.unshift({
-        id: "p_" + Date.now(),
-        author: currentUser?.username || "Explorer",
-        role: currentUser?.provider === "guest" ? "Guest" : "Explorer",
-        floor: document.getElementById("post-floor-tag").value,
-        cat: document.getElementById("post-category").value,
-        text,
-        likes: 1,
-        liked: true,
-        comments: []
-      });
-      safeSet(STORAGE_POSTS_KEY, homePosts);
-      inp.value = "";
-      playSfx("click");
-      renderHomeCommunity();
+      const author = currentUser?.username || "Explorer";
+      const role = isCurrentUserAdmin() ? "Admin" : (currentUser?.provider === "guest" ? "Guest" : "Explorer");
+      const floor = document.getElementById("post-floor-tag").value;
+      const cat = document.getElementById("post-category").value;
+
+      if (firestoreState.live && firestoreState.db && firestoreState.fs) {
+        const { db, fs } = firestoreState;
+        const submitBtn = e.target.querySelector('button[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+        try {
+          const docRef = await fs.addDoc(fs.collection(db, "community_posts"), {
+            authorUid: currentUser?.uid || "",
+            author,
+            role,
+            floor,
+            cat,
+            text,
+            likes: 1,
+            comments: [],
+            createdAtMs: Date.now()
+          });
+          likedPostIds.add(docRef.id);
+          safeSet(LIKED_KEY, Array.from(likedPostIds));
+          inp.value = "";
+          playSfx("click");
+          showToast(currentLang === "ar" ? "تم نشر البوست لايف! 🔥" : "Posted live!");
+        } catch (fbErr) {
+          console.warn("Firestore addDoc failed:", fbErr);
+          showToast((currentLang === "ar" ? "فشل النشر: " : "Post error: ") + (fbErr.code || fbErr.message), 7000);
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      } else {
+        homePosts.unshift({
+          id: "p_" + Date.now(),
+          author,
+          role,
+          floor,
+          cat,
+          text,
+          likes: 1,
+          liked: true,
+          comments: []
+        });
+        safeSet(STORAGE_POSTS_KEY, homePosts);
+        inp.value = "";
+        playSfx("click");
+        renderHomeCommunity();
+      }
     });
+
+    // Boot live Firestore listener when ready
+    initLiveCommunity();
+
+    // === Live Online Visitors Counter (Firestore presence heartbeat) ===
+    (async function initOnlinePresence() {
+      const countEl = document.getElementById("online-visitors-count");
+      const labelEl = document.getElementById("online-visitors-label");
+      const updateLabel = (n) => {
+        if (countEl) countEl.textContent = String(Math.max(1, n));
+        if (labelEl) {
+          labelEl.textContent = (typeof currentLang !== "undefined" && currentLang === "ar") ? "متواجد" : "online";
+        }
+      };
+      updateLabel(1);
+
+      if (typeof canUseLiveFirebase !== "function" || !canUseLiveFirebase()) return;
+      try {
+        const sidKey = "doors_presence_sid";
+        let sid = sessionStorage.getItem(sidKey);
+        if (!sid) {
+          sid = "v_" + Math.random().toString(36).slice(2, 10) + "_" + Date.now().toString(36);
+          sessionStorage.setItem(sidKey, sid);
+        }
+        const [{ initializeApp, getApps }, fs] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js")
+        ]);
+        const app = getApps().length ? getApps()[0] : initializeApp(FIREBASE_CONFIG);
+        const db = fs.getFirestore(app);
+        const myRef = fs.doc(db, "presence", sid);
+
+        const beat = () => fs.setDoc(myRef, { ts: Date.now() }).catch(() => {});
+        await beat();
+        const timer = setInterval(beat, 30000);
+
+        const leave = () => {
+          clearInterval(timer);
+          fs.deleteDoc(myRef).catch(() => {});
+        };
+        window.addEventListener("pagehide", leave);
+        window.addEventListener("beforeunload", leave);
+
+        fs.onSnapshot(fs.collection(db, "presence"), (snap) => {
+          const cutoff = Date.now() - 75000;
+          let active = 0;
+          snap.forEach((docSnap) => {
+            const ts = docSnap.data()?.ts || 0;
+            if (ts >= cutoff) active++;
+          });
+          updateLabel(active || 1);
+        }, () => {
+          updateLabel(1);
+        });
+      } catch {
+        updateLabel(1);
+      }
+    })();
+
 
     document.querySelectorAll(".ed-tab-btn").forEach(btn => {
       btn.addEventListener("click", () => setEntityTab(btn.dataset.edTab));
