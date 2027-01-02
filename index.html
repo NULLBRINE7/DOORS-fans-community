@@ -7287,6 +7287,17 @@
         if (typeof initLiveCommunity === "function") await initLiveCommunity();
       }
       if (firestoreState && firestoreState.db && firestoreState.fs) {
+        let fbAuthUid = "";
+        try {
+          if (typeof loadFirebaseAuth === "function") {
+            const { auth } = await loadFirebaseAuth();
+            if (auth && auth.currentUser) {
+              fbAuthUid = auth.currentUser.uid || "";
+              payload.authorUid = fbAuthUid;
+              await auth.currentUser.getIdToken();
+            }
+          }
+        } catch (_) {}
         try {
           const { db, fs } = firestoreState;
           await fs.setDoc(fs.doc(db, "community_posts", ANN_DOC_ID), payload);
@@ -7298,9 +7309,11 @@
           );
           if (active && inputEl) inputEl.value = "";
         } catch (err) {
+          const code = (err && err.code) || (err && err.message) || "unknown";
+          const authNote = fbAuthUid ? ("uid: " + fbAuthUid.slice(0, 6) + "…") : "no Firebase session";
           console.error("Announcement push error:", err);
           showSt(
-            currentLang === "ar" ? "تعذّر الإرسال السحابي (ظهر محلياً)" : "Cloud push failed (shown locally)",
+            (currentLang === "ar" ? "فشل البث: " : "Cloud push failed: ") + code + " (" + authNote + ")",
             false
           );
         }
