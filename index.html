@@ -3090,9 +3090,9 @@
   </div>
 
   <!-- Bottom-right Version Badge -->
-  <button id="btn-version" type="button" class="version-badge" dir="ltr" aria-label="View changelog for v1.2.0">
+  <button id="btn-version" type="button" class="version-badge" dir="ltr" aria-label="View changelog for v1.3.0">
     <span class="version-dot" aria-hidden="true"></span>
-    <span>v1.2.0</span>
+    <span>v1.3.0</span>
   </button>
 
   <!-- Forgot Password Modal -->
@@ -3290,11 +3290,11 @@
       <section class="home-card flex flex-wrap items-center justify-between gap-4">
         <div>
           <h3 class="text-sm font-bold text-[#fbf7ef]" data-i18n-h="settingsTitle">Quick Controls & Updates</h3>
-          <p class="text-[11px] text-[#e7dccb]/65 mt-0.5" data-i18n-h="settingsSub">Switch soundtrack, view v1.0.0 changelog, or return to the login door.</p>
+          <p class="text-[11px] text-[#e7dccb]/65 mt-0.5" data-i18n-h="settingsSub">Switch soundtrack, view v1.3.0 changelog, or return to the login door.</p>
         </div>
         <div class="flex flex-wrap gap-2">
           <button type="button" id="home-btn-track" class="home-chip-btn">♫ Dawn</button>
-          <button type="button" id="home-btn-changelog" class="home-chip-btn">v1.2.0 Changelog</button>
+          <button type="button" id="home-btn-changelog" class="home-chip-btn">v1.3.0 Changelog</button>
           <button type="button" id="home-btn-signout-2" class="home-chip-btn !border-red-500/40 !text-red-200" data-i18n-h="signOut">Sign Out</button>
         </div>
       </section>
@@ -3419,7 +3419,7 @@
       <button id="close-changelog" type="button" class="absolute top-4 end-4 text-[#ede3d2]/55 hover:text-white text-lg leading-none" aria-label="Close">×</button>
       <div class="flex items-center gap-2 mb-1">
         <span class="version-dot" aria-hidden="true"></span>
-        <span class="text-xs font-bold tracking-[0.16em] uppercase text-[#fde047]">v1.2.0 • 2027</span>
+        <span class="text-xs font-bold tracking-[0.16em] uppercase text-[#fde047]">v1.3.0 • 2027</span>
       </div>
       <h3 id="changelog-title" class="text-lg font-bold text-[#fbf7ef] mb-1">What's New</h3>
       <p id="changelog-subtitle" class="text-xs text-[#e7dccb]/65 mb-4">Initial release — Authentication & Lobby Vibes</p>
@@ -3804,15 +3804,16 @@
         introBackdoor: "Opening The Backdoor...",
         trackDawn: "♫ Dawn",
         trackDusk: "♫ Dusk",
-        changelogTitle: "What's New in v1.2.0",
-        changelogSubtitle: "Winter & New Year 2027 Edition — Hotel Lights & Full Settings",
+        changelogTitle: "What's New in v1.3.0",
+        changelogSubtitle: "Cinematic Dread Update — Live Announcements, New Logo & Hardened Security",
         changelogItems: [
-          "New Holiday 2027 & Christmas Hotel theme: antique brass/frost string lights, festive card trim & a subtle 2027 winter badge (toggleable anytime in Settings).",
-          "Live snowfall & gold 2027 sparkles canvas across both Login & Home screens (auto-paused in Performance Mode).",
-          "Full Settings Modal (gear icon) with Music Volume, SFX, Soundtrack, Performance Mode, Atmosphere, Door Flash & Quiet Reading defaults.",
-          "Top-positioned selectable toast notifications so alerts stay clear of hosting badges on mobile.",
-          "Upgraded Firebase Auth (v13.5.1) with fixed API key, automatic Android redirect fallback & exact error reporting.",
-          "All 58 verbatim entity journals, 99 art pieces, 6 real floor themes, Dread attack & Death Screen preserved."
+          "New sharp vector DOORS logo with tilted door-cutout O's and glowing keyholes.",
+          "Live Admin Announcement Panel pushed in real time via Firestore (no refresh needed).",
+          "3-stage cinematic Dread sequence: linked 15s warning, millisecond-synced audio, 1s skull reveal, and cross-fade into the celestial Moon Light sky.",
+          "Dread-focused Guiding Light messages floating directly over the night sky every 10 seconds (tap anywhere to skip).",
+          "New Screen Size setting (Auto / Phone / PC) in both Login and Home settings.",
+          "Clean bottom-left dock so 2027 & online count never overlap NULLBRINE7.",
+          "Hardened Admin UID/email verification and strict Firestore Security Rules."
         ],
         changelogOk: "Got it",
         guestBtn: "Continue as Guest",
@@ -3893,15 +3894,16 @@
         introBackdoor: "جاري فتح الباك دور...",
         trackDawn: "♫ Dawn",
         trackDusk: "♫ Dusk",
-        changelogTitle: "الجديد في الإصدار v1.2.0",
-        changelogSubtitle: "تحديث الكريسماس والعام الجديد 2027 — أضواء الفندق والإعدادات الكاملة",
+        changelogTitle: "الجديد في الإصدار v1.3.0",
+        changelogSubtitle: "تحديث Dread السينمائي — الإعلانات اللايف، اللوجو الجديد والحماية الكاملة",
         changelogItems: [
-          "ثيم الكريسماس و 2027 الجديد بروح DOORS: زينة أضواء نحاسية وثلجية أعلى الشاشة، ولمسة ذهبية خفيفة، وشارة 2027 الشتوية (تقدر تقفله أو تشغله من الإعدادات).",
-          "تساقط ثلج ناعم وذرات ذهبية لـ 2027 على شاشة الدخول والصفحة الرئيسية (بيتوقف تلقائياً مع وضع الأداء الخفيف).",
-          "قائمة إعدادات كاملة (أيقونة ⚙) للتحكم في صوت الموسيقى، المؤثرات، وضع الأداء، الأجواء، وميض الباب، والقراءة الهادئة.",
-          "نقل رسائل التنبيه (Toast) أعلى الشاشة مع إمكانية تحديد ونسخ النص بسهولة على الموبايل.",
-          "ترقية Firebase Auth (v13.5.1) مع تصحيح مفتاح الـ API ودعم redirect تلقائي للأندرويد.",
-          "الاحتفاظ بـ 58 مذكرة وحش كاملة، 99 صورة، 6 خلفيات أدوار، وهجوم Dread وشاشة الموت الأصلية."
+          "لوجو DOORS جديد مرسوم بـ Vector SVG حاد بحروف مائلة وثقوب مقبض مضيئة.",
+          "لوحة إعلان لايف للأدمن بتوصل لكل المستخدمين فوراً من Firestore من غير Refresh.",
+          "تسلسل موت Dread سينمائي من 3 مراحل: تحذير 15 ثانية مربوط بالهجوم، توقيت صوتيات بالملّي، جمجمة لمدة ثانية، وfade out متداخل مع سماء القمر.",
+          "رسايل Guiding Light عن Dread بس بتطفو بلون القمر كل 10 ثواني (مع الضغط في أي مكان للتسريع).",
+          "إعداد حجم الشاشة (تلقائي / موبايل / كمبيوتر) في إعدادات الدخول والصفحة الرئيسية.",
+          "ترتيب شارة 2027 وعداد الأونلاين أسفل اليسار من غير ما يغطّوا على NULLBRINE7.",
+          "تشديد أمان الأدمن بقفل التحقق على Firebase UID/Email الموثّق وقواعد Firestore."
         ],
         changelogOk: "تمام",
         guestBtn: "الدخول كزائر",
@@ -5620,10 +5622,9 @@
     function isCurrentUserAdmin() {
       if (ADMIN_TEMP_OPEN_FOR_TESTING) return true;
       if (adminVerifiedUid && (adminVerifiedUid === ADMIN_UID || adminVerifiedUid === "email-verified")) return true;
-      if (!currentUser) return false;
-      if (currentUser.uid && currentUser.uid === ADMIN_UID) return true;
-      if (currentUser.uid && (currentUser.email || "").trim().toLowerCase() === ADMIN_EMAIL) return true;
-      return (currentUser.username || "").trim().toUpperCase() === ADMIN_USERNAME;
+      if (!currentUser || !currentUser.uid) return false;
+      if (currentUser.uid === ADMIN_UID) return true;
+      return (currentUser.email || "").trim().toLowerCase() === ADMIN_EMAIL && currentUser.provider === "google";
     }
     let adminUnlocked = false;
 
@@ -5855,7 +5856,7 @@
         lbFloor: "Floor",
         lbTime: "Time",
         settingsTitle: "Quick Controls & Updates",
-        settingsSub: "Switch soundtrack, view v1.1.0 changelog, or return to the login door.",
+        settingsSub: "Switch soundtrack, view v1.3.0 changelog, or return to the login door.",
         createdBy: "Created by",
         secretHint: "Hint: Type REDLIGHT",
         welcomeTitle: (n) => `Welcome back, ${n}`,
