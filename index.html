@@ -6392,7 +6392,7 @@
           const rows = [];
           snap.forEach((docSnap) => {
             const d = docSnap.data() || {};
-            if (docSnap.id === "__admin_announcement__" || d.isAnnouncement === true) {
+            if (docSnap.id === "live_announcement" || d.isAnnouncement === true) {
               if (typeof window.__applyLiveAnnouncement === "function") {
                 window.__applyLiveAnnouncement(d);
               }
@@ -7172,7 +7172,7 @@
     });
 
     // === Real-Time Admin Announcement Engine (Firestore Push, Zero Refresh) ===
-    const ANN_DOC_ID = "__admin_announcement__";
+    const ANN_DOC_ID = "live_announcement";
     const ANN_DISMISS_KEY = "doors_ann_dismissed_ms_v1";
     let currentAnnType = "info";
     let currentAnnData = null;
